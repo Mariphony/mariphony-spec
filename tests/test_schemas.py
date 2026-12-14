@@ -266,9 +266,7 @@ def test_recording_rejects_duplicate_channels() -> None:
         ((-63.1, 44.0, -63.0, 45.0), "contain the deployment"),
     ],
 )
-def test_recording_rejects_invalid_stac_bbox(
-    bbox: tuple[float, ...], message: str
-) -> None:
+def test_recording_rejects_invalid_stac_bbox(bbox: tuple[float, ...], message: str) -> None:
     asset = _recording().model_dump()
     asset["stac_bbox"] = bbox
 

@@ -97,9 +97,7 @@ def test_children_rejects_unknown_parent() -> None:
 def test_search_matches_code_label_and_keywords() -> None:
     ontology = load_ontology()
 
-    assert ontology.search_by_keyword("ziphiidae")[0].code == (
-        "BIO.MAMMAL.ODONTOCETE.ZIPHIIDAE"
-    )
+    assert ontology.search_by_keyword("ziphiidae")[0].code == ("BIO.MAMMAL.ODONTOCETE.ZIPHIIDAE")
     assert ontology.search_by_keyword("sonar")[0].code == "ANT.NAVAL.ACTIVE_SONAR"
     assert ontology.search_by_keyword("NO_MATCH") == ()
 
