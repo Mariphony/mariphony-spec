@@ -1,0 +1,72 @@
+domain: geophony
+entries:
+  - code: GEO
+    label: Geophony
+    parent: null
+    keywords: [geophony, natural abiotic sound]
+    behavioral_contexts: []
+  - code: GEO.ATMOSPHERE
+    label: Atmospheric sound
+    parent: GEO
+    keywords: [atmosphere, weather]
+    behavioral_contexts: []
+  - code: GEO.ATMOSPHERE.WIND
+    label: Wind
+    parent: GEO.ATMOSPHERE
+    keywords: [wind, turbulence, surface noise]
+    behavioral_contexts: []
+  - code: GEO.ATMOSPHERE.RAINFALL
+    label: Rainfall
+    parent: GEO.ATMOSPHERE
+    keywords: [rain, precipitation, raindrop]
+    behavioral_contexts: []
+  - code: GEO.ATMOSPHERE.LIGHTNING
+    label: Lightning and thunder
+    parent: GEO.ATMOSPHERE
+    keywords: [lightning, thunder, storm]
+    behavioral_contexts: []
+  - code: GEO.OCEAN
+    label: Ocean physical processes
+    parent: GEO
+    keywords: [ocean, water, physical process]
+    behavioral_contexts: []
+  - code: GEO.OCEAN.WAVES
+    label: Surface waves
+    parent: GEO.OCEAN
+    keywords: [waves, surf, wave breaking]
+    behavioral_contexts: []
+  - code: GEO.SEAFLOOR
+    label: Seafloor geological activity
+    parent: GEO
+    keywords: [seafloor, geological]
+    behavioral_contexts: []
+  - code: GEO.SEAFLOOR.EARTHQUAKE
+    label: Submarine earthquake
+    parent: GEO.SEAFLOOR
+    keywords: [earthquake, seismic, tectonic]
+    behavioral_contexts: []
+  - code: GEO.SEAFLOOR.VOLCANISM
+    label: Submarine volcanism
+    parent: GEO.SEAFLOOR
+    keywords: [volcanism, volcanic, hydrothermal]
+    behavioral_contexts: []
+  - code: GEO.CRYOSPHERE
+    label: Marine cryosphere sound
+    parent: GEO
+    keywords: [cryosphere, ice, glacier]
+    behavioral_contexts: []
+  - code: GEO.CRYOSPHERE.GLACIER_CALVING
+    label: Glacier calving
+    parent: GEO.CRYOSPHERE
+    keywords: [glacier, calving, iceberg]
+    behavioral_contexts: []
+  - code: GEO.CRYOSPHERE.SEA_ICE_CRACKING
+    label: Sea-ice cracking
+    parent: GEO.CRYOSPHERE
+    keywords: [sea ice, cracking, ice fracture]
+    behavioral_contexts: []
+  - code: GEO.CRYOSPHERE.SEA_ICE_RIDGING
+    label: Sea-ice ridging
+    parent: GEO.CRYOSPHERE
+    keywords: [sea ice, ridging, pressure ridge]
+    behavioral_contexts: []

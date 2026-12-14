@@ -1,0 +1,16 @@
+{
+  "start_time_s": 812.25,
+  "end_time_s": 816.8,
+  "min_frequency_hz": 18000.0,
+  "max_frequency_hz": 42000.0,
+  "taxon_id": "BIO.MAMMAL.ODONTOCETE.ZIPHIIDAE.MYSTERY",
+  "sound_code": "BIO.MAMMAL.ODONTOCETE.ZIPHIIDAE.MYSTERY",
+  "sound_type": "echolocation_click_train",
+  "behavioral_context": "foraging",
+  "confidence_score": 0.87,
+  "annotator_type": "multi_modal_verified",
+  "evidence_links": [
+    "https://data.example.org/video/beaked-whale-004.mp4",
+    "https://data.example.org/edna/sample-991"
+  ]
+}

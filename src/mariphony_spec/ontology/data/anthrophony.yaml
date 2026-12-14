@@ -1,0 +1,112 @@
+domain: anthrophony
+entries:
+  - code: ANT
+    label: Anthrophony
+    parent: null
+    keywords: [anthrophony, human-made sound]
+    behavioral_contexts: []
+  - code: ANT.SHIPPING
+    label: Shipping and vessel traffic
+    parent: ANT
+    keywords: [shipping, vessel, maritime traffic]
+    behavioral_contexts: []
+  - code: ANT.SHIPPING.AIS
+    label: Commercial AIS-tracked shipping
+    parent: ANT.SHIPPING
+    keywords: [commercial shipping, AIS, cargo, tanker]
+    behavioral_contexts: []
+  - code: ANT.VESSEL.NON_AIS
+    label: Non-AIS small vessels and recreational craft
+    parent: ANT
+    keywords: [small vessel, recreational craft, non-AIS, boat]
+    behavioral_contexts: []
+  - code: ANT.NAVAL
+    label: Naval activity
+    parent: ANT
+    keywords: [naval, military]
+    behavioral_contexts: []
+  - code: ANT.NAVAL.ACTIVE_SONAR
+    label: Naval active sonar
+    parent: ANT.NAVAL
+    keywords: [active sonar, naval sonar]
+    behavioral_contexts: []
+  - code: ANT.SEISMIC
+    label: Marine seismic survey
+    parent: ANT
+    keywords: [seismic survey, geophysical survey]
+    behavioral_contexts: []
+  - code: ANT.SEISMIC.AIRGUN
+    label: Seismic airgun
+    parent: ANT.SEISMIC
+    keywords: [airgun, seismic source, survey pulse]
+    behavioral_contexts: []
+  - code: ANT.OFFSHORE_WIND
+    label: Offshore wind infrastructure
+    parent: ANT
+    keywords: [offshore wind, wind farm, turbine]
+    behavioral_contexts: []
+  - code: ANT.OFFSHORE_WIND.PILE_DRIVING
+    label: Offshore wind pile driving
+    parent: ANT.OFFSHORE_WIND
+    keywords: [pile driving, impact piling, construction]
+    behavioral_contexts: []
+  - code: ANT.OFFSHORE_WIND.OPERATIONAL_VIBRATION
+    label: Operational turbine vibration
+    parent: ANT.OFFSHORE_WIND
+    keywords: [operational turbine, vibration, wind turbine]
+    behavioral_contexts: []
+  - code: ANT.OFFSHORE_WIND.FLOATING_MOORING_SNAP
+    label: Floating wind mooring snaps
+    parent: ANT.OFFSHORE_WIND
+    keywords: [floating wind, mooring snap, mooring line]
+    behavioral_contexts: []
+  - code: ANT.SEABED_MINING
+    label: Deep-sea seabed mining
+    parent: ANT
+    keywords: [deep sea mining, seabed mining, mineral extraction]
+    behavioral_contexts: []
+  - code: ANT.SEABED_MINING.COLLECTOR
+    label: Seabed mining collector
+    parent: ANT.SEABED_MINING
+    keywords: [collector vehicle, seabed collector]
+    behavioral_contexts: []
+  - code: ANT.SEABED_MINING.RISER
+    label: Seabed mining riser
+    parent: ANT.SEABED_MINING
+    keywords: [riser, lift system, mining vessel]
+    behavioral_contexts: []
+  - code: ANT.SEABED_MINING.PLUME
+    label: Seabed mining plume discharge
+    parent: ANT.SEABED_MINING
+    keywords: [plume, discharge, sediment plume]
+    behavioral_contexts: []
+  - code: ANT.AQUACULTURE
+    label: Aquaculture sound
+    parent: ANT
+    keywords: [aquaculture, fish farm]
+    behavioral_contexts: []
+  - code: ANT.AQUACULTURE.DETERRENT
+    label: Aquaculture acoustic deterrent
+    parent: ANT.AQUACULTURE
+    keywords: [acoustic deterrent, fish farm deterrent]
+    behavioral_contexts: []
+  - code: ANT.ROBOT
+    label: Underwater robotic platform
+    parent: ANT
+    keywords: [underwater drone, robot, autonomous vehicle]
+    behavioral_contexts: []
+  - code: ANT.ROBOT.AUV_SELF_NOISE
+    label: Underwater drone or AUV self-noise
+    parent: ANT.ROBOT
+    keywords: [AUV, autonomous underwater vehicle, drone self-noise]
+    behavioral_contexts: []
+  - code: ANT.FISHING
+    label: Fishing activity
+    parent: ANT
+    keywords: [fishing, destructive fishing]
+    behavioral_contexts: []
+  - code: ANT.FISHING.DYNAMITE
+    label: Dynamite fishing
+    parent: ANT.FISHING
+    keywords: [dynamite fishing, blast fishing, explosive]
+    behavioral_contexts: []

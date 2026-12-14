@@ -1,0 +1,38 @@
+{
+  "deployment": {
+    "latitude_deg": 0.0,
+    "longitude_deg": 0.0,
+    "sensor_depth_m": 1.4,
+    "seafloor_depth_m": 2.8,
+    "seabed_substrate_type": "sand",
+    "platform_type": "lab_tank",
+    "deployment_start": "2026-04-10T09:00:00Z",
+    "deployment_end": "2026-04-10T17:00:00Z",
+    "lab_tank": {
+      "length_m": 8.0,
+      "width_m": 4.0,
+      "height_m": 3.0,
+      "water_depth_m": 2.5,
+      "wall_material": "concrete",
+      "acoustic_treatment": "Foam wedges on end walls; tank resonance survey recorded.",
+      "acoustic_artifacts_flagged": true
+    }
+  },
+  "hardware": {
+    "sensor_id": "tank-hydrophone-12",
+    "model": "Calibrated hydrophone recorder",
+    "adc_bit_depth": 24,
+    "sample_rate_hz": 48000.0,
+    "gain_db": 6.0,
+    "duty_cycle": 1.0,
+    "self_noise_floor_db": -122.0,
+    "supports_synchronized_channels": false
+  },
+  "file_uri": "https://data.example.org/lab/fish-tank-session-12.wav",
+  "checksum_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "duration_s": 28800.0,
+  "bit_depth": 24,
+  "channels": ["hydrophone_pressure"],
+  "privacy_status": "defense_sanitized",
+  "stac_bbox": [-0.001, -0.001, 0.001, 0.001]
+}

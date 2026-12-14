@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "TankWallMaterial": {
+      "description": "Material used to construct the laboratory tank walls.",
+      "enum": [
+        "glass",
+        "acrylic",
+        "concrete",
+        "fiberglass"
+      ],
+      "title": "TankWallMaterial",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Physical and acoustic metadata for a laboratory tank.\n\nParameters\n----------\nlength_m, width_m, height_m\n    Internal tank dimensions in metres.\nwater_depth_m\n    Water depth in the tank in metres.\nwall_material\n    Construction material of the tank walls.\nacoustic_treatment\n    Description of acoustic treatment, including absent treatment.\nacoustic_artifacts_flagged\n    Whether tank-related acoustic artifacts have been explicitly flagged.",
+  "properties": {
+    "length_m": {
+      "exclusiveMinimum": 0.0,
+      "title": "Length M",
+      "type": "number"
+    },
+    "width_m": {
+      "exclusiveMinimum": 0.0,
+      "title": "Width M",
+      "type": "number"
+    },
+    "height_m": {
+      "exclusiveMinimum": 0.0,
+      "title": "Height M",
+      "type": "number"
+    },
+    "water_depth_m": {
+      "exclusiveMinimum": 0.0,
+      "title": "Water Depth M",
+      "type": "number"
+    },
+    "wall_material": {
+      "$ref": "#/$defs/TankWallMaterial"
+    },
+    "acoustic_treatment": {
+      "minLength": 1,
+      "title": "Acoustic Treatment",
+      "type": "string"
+    },
+    "acoustic_artifacts_flagged": {
+      "description": "Whether tank acoustic artifacts have been identified and flagged.",
+      "title": "Acoustic Artifacts Flagged",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "length_m",
+    "width_m",
+    "height_m",
+    "water_depth_m",
+    "wall_material",
+    "acoustic_treatment",
+    "acoustic_artifacts_flagged"
+  ],
+  "title": "LabTankMetadata",
+  "type": "object"
+}

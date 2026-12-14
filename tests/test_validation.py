@@ -9,6 +9,7 @@ import yaml
 from mariphony_spec.schemas import Dataset
 from mariphony_spec.validation import (
     DocumentValidationError,
+    detect_schema,
     json_schema_for,
     load_document,
     schema_names,
@@ -18,7 +19,16 @@ from mariphony_spec.validation import (
 
 
 def test_schema_names_are_sorted() -> None:
-    assert schema_names() == ["dataset", "observation"]
+    assert schema_names() == [
+        "acoustic_annotation",
+        "dataset",
+        "observation",
+        "recording_asset",
+    ]
+
+
+def test_detect_schema_falls_back_to_observation() -> None:
+    assert detect_schema({"observation_id": "obs-0001"}) == "observation"
 
 
 def test_json_schema_for_dataset() -> None:

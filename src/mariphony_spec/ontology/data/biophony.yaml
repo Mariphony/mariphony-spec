@@ -1,0 +1,152 @@
+domain: biophony
+entries:
+  - code: BIO
+    label: Biological sound
+    parent: null
+    keywords: [biophony, biological]
+    behavioral_contexts: []
+  - code: BIO.MAMMAL
+    label: Marine mammals
+    parent: BIO
+    keywords: [marine mammal, cetacean, pinniped]
+    behavioral_contexts: [mating, foraging, echolocation, distress]
+  - code: BIO.MAMMAL.MYSTICETE
+    label: Mysticetes (baleen whales)
+    parent: BIO.MAMMAL
+    keywords: [mysticete, baleen whale, whale song]
+    behavioral_contexts: [mating, foraging, distress]
+  - code: BIO.MAMMAL.MYSTICETE.HUMPBACK
+    label: Humpback whale vocalization
+    parent: BIO.MAMMAL.MYSTICETE
+    keywords: [humpback, Megaptera novaeangliae, song]
+    behavioral_contexts: [mating, foraging]
+  - code: BIO.MAMMAL.MYSTICETE.BLUE
+    label: Blue whale vocalization
+    parent: BIO.MAMMAL.MYSTICETE
+    keywords: [blue whale, Balaenoptera musculus]
+    behavioral_contexts: [mating, foraging]
+  - code: BIO.MAMMAL.ODONTOCETE
+    label: Odontocetes (toothed whales)
+    parent: BIO.MAMMAL
+    keywords: [odontocete, toothed whale, dolphin, porpoise]
+    behavioral_contexts: [mating, foraging, echolocation, distress]
+  - code: BIO.MAMMAL.ODONTOCETE.DELPHINID
+    label: Delphinid whistles and clicks
+    parent: BIO.MAMMAL.ODONTOCETE
+    keywords: [dolphin, delphinid, whistle, click]
+    behavioral_contexts: [mating, foraging, echolocation]
+  - code: BIO.MAMMAL.ODONTOCETE.SPERM_WHALE
+    label: Sperm whale clicks
+    parent: BIO.MAMMAL.ODONTOCETE
+    keywords: [sperm whale, Physeter macrocephalus, click]
+    behavioral_contexts: [foraging, echolocation]
+  - code: BIO.MAMMAL.ODONTOCETE.ZIPHIIDAE
+    label: Deep-diving Ziphiidae (beaked whales)
+    parent: BIO.MAMMAL.ODONTOCETE
+    keywords: [Ziphiidae, beaked whale, deep diving, echolocation click]
+    behavioral_contexts: [foraging, echolocation]
+  - code: BIO.MAMMAL.ODONTOCETE.ZIPHIIDAE.MYSTERY
+    label: Unresolved beaked-whale-like click train
+    parent: BIO.MAMMAL.ODONTOCETE.ZIPHIIDAE
+    keywords: [beaked whale, mystery click, deep diving]
+    behavioral_contexts: [foraging, echolocation]
+  - code: BIO.MAMMAL.PINNIPED
+    label: Pinniped vocalization
+    parent: BIO.MAMMAL
+    keywords: [seal, sea lion, pinniped]
+    behavioral_contexts: [mating, territorial, distress]
+  - code: BIO.FISH
+    label: Fishes
+    parent: BIO
+    keywords: [fish, ichthyophony]
+    behavioral_contexts: [mating, foraging, distress, territorial]
+  - code: BIO.FISH.TELEOST
+    label: Teleost sounds
+    parent: BIO.FISH
+    keywords: [teleost, bony fish, vocal fish]
+    behavioral_contexts: [mating, foraging, distress, territorial]
+  - code: BIO.FISH.TELEOST.VOCALIZATION
+    label: Teleost vocalization
+    parent: BIO.FISH.TELEOST
+    keywords: [fish call, drumming, stridulation]
+    behavioral_contexts: [mating, territorial, distress]
+  - code: BIO.FISH.ELASMOBRANCH
+    label: Elasmobranch-associated sound
+    parent: BIO.FISH
+    keywords: [elasmobranch, shark, ray]
+    behavioral_contexts: [foraging, incidental_hydrodynamic]
+  - code: BIO.FISH.CHORUS
+    label: Fish chorus
+    parent: BIO.FISH
+    keywords: [fish chorus, spawning aggregation, chorus]
+    behavioral_contexts: [mating, territorial]
+  - code: BIO.FISH.SWIM_BLADDER
+    label: Swim-bladder sound
+    parent: BIO.FISH
+    keywords: [swim bladder, sonic muscle, drumming]
+    behavioral_contexts: [mating, territorial, distress]
+  - code: BIO.INVERTEBRATE
+    label: Marine invertebrates
+    parent: BIO
+    keywords: [invertebrate, marine invertebrate]
+    behavioral_contexts: [mating, foraging, distress, territorial]
+  - code: BIO.INVERTEBRATE.CRUSTACEAN
+    label: Crustacean sound
+    parent: BIO.INVERTEBRATE
+    keywords: [crustacean, snapping shrimp, lobster]
+    behavioral_contexts: [mating, foraging, territorial]
+  - code: BIO.INVERTEBRATE.CRUSTACEAN.SNAPPING_SHRIMP
+    label: Snapping shrimp snaps
+    parent: BIO.INVERTEBRATE.CRUSTACEAN
+    keywords: [snapping shrimp, snap, soundscape]
+    behavioral_contexts: [foraging, territorial]
+  - code: BIO.INVERTEBRATE.CEPHALOPOD
+    label: Cephalopod-associated sound
+    parent: BIO.INVERTEBRATE
+    keywords: [cephalopod, squid, octopus]
+    behavioral_contexts: [mating, foraging, incidental_hydrodynamic]
+  - code: BIO.INVERTEBRATE.BIVALVE
+    label: Bivalve sound
+    parent: BIO.INVERTEBRATE
+    keywords: [bivalve, mussel, clam, oyster]
+    behavioral_contexts: [foraging, incidental_hydrodynamic]
+  - code: BIO.INVERTEBRATE.ECHINODERM
+    label: Echinoderm sound
+    parent: BIO.INVERTEBRATE
+    keywords: [echinoderm, sea urchin, sea star]
+    behavioral_contexts: [foraging, incidental_hydrodynamic]
+  - code: BIO.INVERTEBRATE.CORAL_REEF_SETTLEMENT
+    label: Coral reef settlement cues
+    parent: BIO.INVERTEBRATE
+    keywords: [coral reef, settlement cue, reef soundscape, larval settlement]
+    behavioral_contexts: [foraging, incidental_hydrodynamic]
+  - code: BIO.EARLY_LIFE
+    label: Early life-stage sounds and cues
+    parent: BIO
+    keywords: [early life, larva, juvenile, settlement]
+    behavioral_contexts: [mating, foraging, distress, incidental_hydrodynamic]
+  - code: BIO.EARLY_LIFE.LARVAL
+    label: Larval acoustic cue
+    parent: BIO.EARLY_LIFE
+    keywords: [larval, larvae, settlement, orientation]
+    behavioral_contexts: [foraging, incidental_hydrodynamic]
+  - code: BIO.EARLY_LIFE.JUVENILE
+    label: Juvenile vocalization or movement
+    parent: BIO.EARLY_LIFE
+    keywords: [juvenile, young fish, young animal]
+    behavioral_contexts: [mating, foraging, distress, territorial]
+  - code: BIO.MYSTERY
+    label: Unknown or mystery biological sound
+    parent: BIO
+    keywords: [unknown biological, mystery sound, unidentified]
+    behavioral_contexts: [mating, foraging, echolocation, distress, territorial, incidental_hydrodynamic]
+  - code: BIO.MYSTERY.COASTAL
+    label: Coastal mystery biological sound
+    parent: BIO.MYSTERY
+    keywords: [coastal mystery, unidentified coastal sound]
+    behavioral_contexts: [foraging, distress, territorial, incidental_hydrodynamic]
+  - code: BIO.MYSTERY.COASTAL.FISH_LIKE
+    label: Provisional coastal fish-like sound
+    parent: BIO.MYSTERY.COASTAL
+    keywords: [fish-like, provisional, mystery fish, unknown fish]
+    behavioral_contexts: [mating, foraging, distress, territorial]

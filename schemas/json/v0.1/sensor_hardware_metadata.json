@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "description": "Acquisition hardware characteristics for a sensor.\n\nParameters\n----------\nsensor_id\n    Stable identifier for the physical sensor.\nmodel\n    Manufacturer model or hardware designation.\nadc_bit_depth\n    Analog-to-digital converter resolution in bits.\nsample_rate_hz\n    Sampling rate in hertz.\ngain_db\n    Acquisition gain in decibels.\nduty_cycle\n    Fraction of time the sensor is active, from zero to one.\nself_noise_floor_db\n    Sensor self-noise floor in decibels; the reference is sensor-specific.\nsupports_synchronized_channels\n    Whether the hardware supports multiple synchronized channels.",
+  "properties": {
+    "sensor_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Sensor Id",
+      "type": "string"
+    },
+    "model": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "adc_bit_depth": {
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Adc Bit Depth",
+      "type": "integer"
+    },
+    "sample_rate_hz": {
+      "exclusiveMinimum": 0.0,
+      "title": "Sample Rate Hz",
+      "type": "number"
+    },
+    "gain_db": {
+      "title": "Gain Db",
+      "type": "number"
+    },
+    "duty_cycle": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Duty Cycle",
+      "type": "number"
+    },
+    "self_noise_floor_db": {
+      "description": "Sensor self-noise floor in decibels, with sensor-specific reference.",
+      "title": "Self Noise Floor Db",
+      "type": "number"
+    },
+    "supports_synchronized_channels": {
+      "default": false,
+      "title": "Supports Synchronized Channels",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "sensor_id",
+    "model",
+    "adc_bit_depth",
+    "sample_rate_hz",
+    "gain_db",
+    "duty_cycle",
+    "self_noise_floor_db"
+  ],
+  "title": "SensorHardwareMetadata",
+  "type": "object"
+}

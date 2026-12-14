@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "LabTankMetadata": {
+      "additionalProperties": false,
+      "description": "Physical and acoustic metadata for a laboratory tank.\n\nParameters\n----------\nlength_m, width_m, height_m\n    Internal tank dimensions in metres.\nwater_depth_m\n    Water depth in the tank in metres.\nwall_material\n    Construction material of the tank walls.\nacoustic_treatment\n    Description of acoustic treatment, including absent treatment.\nacoustic_artifacts_flagged\n    Whether tank-related acoustic artifacts have been explicitly flagged.",
+      "properties": {
+        "length_m": {
+          "exclusiveMinimum": 0.0,
+          "title": "Length M",
+          "type": "number"
+        },
+        "width_m": {
+          "exclusiveMinimum": 0.0,
+          "title": "Width M",
+          "type": "number"
+        },
+        "height_m": {
+          "exclusiveMinimum": 0.0,
+          "title": "Height M",
+          "type": "number"
+        },
+        "water_depth_m": {
+          "exclusiveMinimum": 0.0,
+          "title": "Water Depth M",
+          "type": "number"
+        },
+        "wall_material": {
+          "$ref": "#/$defs/TankWallMaterial"
+        },
+        "acoustic_treatment": {
+          "minLength": 1,
+          "title": "Acoustic Treatment",
+          "type": "string"
+        },
+        "acoustic_artifacts_flagged": {
+          "description": "Whether tank acoustic artifacts have been identified and flagged.",
+          "title": "Acoustic Artifacts Flagged",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "length_m",
+        "width_m",
+        "height_m",
+        "water_depth_m",
+        "wall_material",
+        "acoustic_treatment",
+        "acoustic_artifacts_flagged"
+      ],
+      "title": "LabTankMetadata",
+      "type": "object"
+    },
+    "MultiModalSync": {
+      "additionalProperties": false,
+      "description": "Links to streams synchronized with a deployment.\n\nParameters\n----------\nedna_sample_ids\n    Identifiers of co-located environmental DNA samples.\nunderwater_camera_video_uri\n    URI of co-located underwater camera footage.\nctd_ph_do_sensor_uri\n    URI of co-located CTD, pH, or dissolved-oxygen sensor data.\nais_feed_uri\n    URI of a co-located AIS feed.\nclock_drift_tolerance_ms\n    Maximum acceptable clock drift between streams in milliseconds.",
+      "properties": {
+        "edna_sample_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Edna Sample Ids",
+          "type": "array"
+        },
+        "underwater_camera_video_uri": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underwater Camera Video Uri"
+        },
+        "ctd_ph_do_sensor_uri": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ctd Ph Do Sensor Uri"
+        },
+        "ais_feed_uri": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ais Feed Uri"
+        },
+        "clock_drift_tolerance_ms": {
+          "minimum": 0.0,
+          "title": "Clock Drift Tolerance Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "clock_drift_tolerance_ms"
+      ],
+      "title": "MultiModalSync",
+      "type": "object"
+    },
+    "PlatformType": {
+      "description": "Platform carrying the sensor.",
+      "enum": [
+        "fixed_mooring",
+        "lander",
+        "auv",
+        "glider",
+        "drifting_buoy",
+        "lab_tank"
+      ],
+      "title": "PlatformType",
+      "type": "string"
+    },
+    "SeabedSubstrateType": {
+      "description": "Substrate covering the seabed at the deployment site.",
+      "enum": [
+        "rock",
+        "sand",
+        "mud",
+        "coral_reef",
+        "ice_shelf"
+      ],
+      "title": "SeabedSubstrateType",
+      "type": "string"
+    },
+    "TankWallMaterial": {
+      "description": "Material used to construct the laboratory tank walls.",
+      "enum": [
+        "glass",
+        "acrylic",
+        "concrete",
+        "fiberglass"
+      ],
+      "title": "TankWallMaterial",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Location, timing, and platform information for a sensor deployment.\n\nParameters\n----------\nlatitude_deg, longitude_deg\n    WGS84 position in decimal degrees.\nsensor_depth_m\n    Sensor depth below the water surface in metres.\nseafloor_depth_m\n    Seafloor depth below the water surface in metres.\nseabed_substrate_type\n    Substrate at the deployment site.\nplatform_type\n    Type of platform carrying the sensor.\ndeployment_start, deployment_end\n    UTC deployment timestamps.\nlab_tank\n    Required tank metadata for a laboratory-tank platform.\nmulti_modal_sync\n    Optional links and clock tolerance for synchronized streams.",
+  "properties": {
+    "latitude_deg": {
+      "maximum": 90.0,
+      "minimum": -90.0,
+      "title": "Latitude Deg",
+      "type": "number"
+    },
+    "longitude_deg": {
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Longitude Deg",
+      "type": "number"
+    },
+    "sensor_depth_m": {
+      "description": "Water depth in metres (m), SI base unit.",
+      "maximum": 11000.0,
+      "minimum": 0.0,
+      "title": "Sensor Depth M",
+      "type": "number"
+    },
+    "seafloor_depth_m": {
+      "description": "Water depth in metres (m), SI base unit.",
+      "maximum": 11000.0,
+      "minimum": 0.0,
+      "title": "Seafloor Depth M",
+      "type": "number"
+    },
+    "seabed_substrate_type": {
+      "$ref": "#/$defs/SeabedSubstrateType"
+    },
+    "platform_type": {
+      "$ref": "#/$defs/PlatformType"
+    },
+    "deployment_start": {
+      "format": "date-time",
+      "title": "Deployment Start",
+      "type": "string"
+    },
+    "deployment_end": {
+      "format": "date-time",
+      "title": "Deployment End",
+      "type": "string"
+    },
+    "lab_tank": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LabTankMetadata"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "multi_modal_sync": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MultiModalSync"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "latitude_deg",
+    "longitude_deg",
+    "sensor_depth_m",
+    "seafloor_depth_m",
+    "seabed_substrate_type",
+    "platform_type",
+    "deployment_start",
+    "deployment_end"
+  ],
+  "title": "DeploymentMetadata",
+  "type": "object"
+}

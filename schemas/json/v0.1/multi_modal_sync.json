@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "description": "Links to streams synchronized with a deployment.\n\nParameters\n----------\nedna_sample_ids\n    Identifiers of co-located environmental DNA samples.\nunderwater_camera_video_uri\n    URI of co-located underwater camera footage.\nctd_ph_do_sensor_uri\n    URI of co-located CTD, pH, or dissolved-oxygen sensor data.\nais_feed_uri\n    URI of a co-located AIS feed.\nclock_drift_tolerance_ms\n    Maximum acceptable clock drift between streams in milliseconds.",
+  "properties": {
+    "edna_sample_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Edna Sample Ids",
+      "type": "array"
+    },
+    "underwater_camera_video_uri": {
+      "anyOf": [
+        {
+          "format": "uri",
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Underwater Camera Video Uri"
+    },
+    "ctd_ph_do_sensor_uri": {
+      "anyOf": [
+        {
+          "format": "uri",
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ctd Ph Do Sensor Uri"
+    },
+    "ais_feed_uri": {
+      "anyOf": [
+        {
+          "format": "uri",
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ais Feed Uri"
+    },
+    "clock_drift_tolerance_ms": {
+      "minimum": 0.0,
+      "title": "Clock Drift Tolerance Ms",
+      "type": "number"
+    }
+  },
+  "required": [
+    "clock_drift_tolerance_ms"
+  ],
+  "title": "MultiModalSync",
+  "type": "object"
+}

@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "AnnotatorType": {
+      "description": "Source of an acoustic annotation.",
+      "enum": [
+        "human_expert",
+        "citizen_scientist",
+        "ai_model",
+        "multi_modal_verified"
+      ],
+      "title": "AnnotatorType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A time-bounded acoustic event annotation.\n\nParameters\n----------\nstart_time_s, end_time_s\n    Annotation interval relative to the recording start in seconds.\nmin_frequency_hz, max_frequency_hz\n    Annotated frequency range in hertz.\ntaxon_id\n    Registered acoustic ontology code for a taxon or sound source.\nsound_code\n    Optional alias for an acoustic ontology code.\nsound_type\n    Kind of sound being annotated.\nbehavioral_context\n    Behavioral interpretation, when known.\nconfidence_score\n    Confidence from zero to one.\nannotator_type\n    Human, citizen-scientist, model, or multimodal annotation source.\nevidence_links\n    URIs to visual, eDNA, or other supporting evidence.",
+  "properties": {
+    "start_time_s": {
+      "minimum": 0.0,
+      "title": "Start Time S",
+      "type": "number"
+    },
+    "end_time_s": {
+      "exclusiveMinimum": 0.0,
+      "title": "End Time S",
+      "type": "number"
+    },
+    "min_frequency_hz": {
+      "description": "Frequency in hertz (Hz), SI derived unit.",
+      "minimum": 0.0,
+      "title": "Min Frequency Hz",
+      "type": "number"
+    },
+    "max_frequency_hz": {
+      "description": "Frequency in hertz (Hz), SI derived unit.",
+      "minimum": 0.0,
+      "title": "Max Frequency Hz",
+      "type": "number"
+    },
+    "taxon_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Taxon Id"
+    },
+    "sound_code": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sound Code"
+    },
+    "sound_type": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Sound Type",
+      "type": "string"
+    },
+    "behavioral_context": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Behavioral Context",
+      "type": "string"
+    },
+    "confidence_score": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence Score",
+      "type": "number"
+    },
+    "annotator_type": {
+      "$ref": "#/$defs/AnnotatorType"
+    },
+    "evidence_links": {
+      "items": {
+        "format": "uri",
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Links",
+      "type": "array"
+    }
+  },
+  "required": [
+    "start_time_s",
+    "end_time_s",
+    "min_frequency_hz",
+    "max_frequency_hz",
+    "sound_type",
+    "behavioral_context",
+    "confidence_score",
+    "annotator_type"
+  ],
+  "title": "AcousticAnnotation",
+  "type": "object"
+}

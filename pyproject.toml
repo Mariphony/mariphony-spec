@@ -41,6 +41,7 @@ dev = [
 
 [project.scripts]
 mariphony = "mariphony_spec.cli:app"
+mariphony-spec = "mariphony_spec.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/Mariphony/mariphony-spec"

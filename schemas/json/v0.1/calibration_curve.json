@@ -1,0 +1,71 @@
+{
+  "$defs": {
+    "SensorChannelType": {
+      "description": "Measurement type represented by a sensor channel.",
+      "enum": [
+        "hydrophone_pressure",
+        "vector_particle_velocity_x",
+        "vector_particle_velocity_y",
+        "vector_particle_velocity_z",
+        "vector_particle_acceleration_x",
+        "vector_particle_acceleration_y",
+        "vector_particle_acceleration_z",
+        "geophone_substrate_x",
+        "geophone_substrate_y",
+        "geophone_substrate_z"
+      ],
+      "title": "SensorChannelType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Frequency-dependent sensor sensitivity and its calibration provenance.\n\nParameters\n----------\nchannel_type\n    Channel whose response is described by this curve.\nfrequency_hz\n    Calibration frequencies in strictly increasing order.\nsensitivity_db\n    Sensitivity at each frequency, in the reference unit for the channel.\ncalibration_date\n    Date on which the calibration was performed.\nmethod\n    Description of the calibration method.\nuncertainty_db\n    Non-negative calibration uncertainty in decibels.",
+  "properties": {
+    "channel_type": {
+      "$ref": "#/$defs/SensorChannelType"
+    },
+    "frequency_hz": {
+      "items": {
+        "description": "Frequency in hertz (Hz), SI derived unit.",
+        "minimum": 0.0,
+        "type": "number"
+      },
+      "minItems": 2,
+      "title": "Frequency Hz",
+      "type": "array"
+    },
+    "sensitivity_db": {
+      "description": "Sensitivity in dB re 1 V/uPa for pressure, dB re 1 V/(m/s) for particle velocity/vibration, or dB re 1 V/(m/s^2) for acceleration.",
+      "items": {
+        "type": "number"
+      },
+      "title": "Sensitivity Db",
+      "type": "array"
+    },
+    "calibration_date": {
+      "format": "date",
+      "title": "Calibration Date",
+      "type": "string"
+    },
+    "method": {
+      "minLength": 1,
+      "title": "Method",
+      "type": "string"
+    },
+    "uncertainty_db": {
+      "minimum": 0.0,
+      "title": "Uncertainty Db",
+      "type": "number"
+    }
+  },
+  "required": [
+    "channel_type",
+    "frequency_hz",
+    "sensitivity_db",
+    "calibration_date",
+    "method",
+    "uncertainty_db"
+  ],
+  "title": "CalibrationCurve",
+  "type": "object"
+}

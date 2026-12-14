@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "GeoPoint": {
+      "additionalProperties": false,
+      "description": "Geographic position with water depth.\n\nParameters\n----------\nlatitude_deg\n    Latitude in decimal degrees, positive north.\nlongitude_deg\n    Longitude in decimal degrees, positive east.\ndepth_m\n    Water depth in metres, measured downward from the surface.",
+      "properties": {
+        "latitude_deg": {
+          "description": "Latitude in decimal degrees.",
+          "maximum": 90.0,
+          "minimum": -90.0,
+          "title": "Latitude Deg",
+          "type": "number"
+        },
+        "longitude_deg": {
+          "description": "Longitude in decimal degrees.",
+          "maximum": 180.0,
+          "minimum": -180.0,
+          "title": "Longitude Deg",
+          "type": "number"
+        },
+        "depth_m": {
+          "description": "Water depth in metres.",
+          "maximum": 11000.0,
+          "minimum": 0.0,
+          "title": "Depth M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "latitude_deg",
+        "longitude_deg",
+        "depth_m"
+      ],
+      "title": "GeoPoint",
+      "type": "object"
+    },
+    "ObservationType": {
+      "description": "Kind of acoustic event.\n\nAttributes\n----------\nCALL\n    A single animal call or click.\nCHORUS\n    Many overlapping calls from a group.\nANTHROPOGENIC\n    A human-made source.\nAMBIENT\n    Background noise with no single identified source.",
+      "enum": [
+        "call",
+        "chorus",
+        "anthropogenic",
+        "ambient"
+      ],
+      "title": "ObservationType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One validated acoustic observation.\n\nParameters\n----------\nobservation_id\n    Stable identifier: lowercase letters, digits, hyphen, and underscore.\nrecorded_at\n    Start time of the event, with a timezone offset.\nlocation\n    Position of the sensor.\nobservation_type\n    Kind of acoustic event.\ntaxon\n    Scientific name that must be registered in the acoustic ontology.\nmin_frequency_hz, max_frequency_hz\n    Band of the event in hertz.\nduration_s\n    Duration of the event in seconds.\nsound_pressure_level_db\n    Received level in decibels referenced to one micropascal.\nvalidated\n    Whether a human or model review has accepted the record.",
+  "properties": {
+    "observation_id": {
+      "description": "Lowercase identifier of 3 to 64 characters.",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "location": {
+      "$ref": "#/$defs/GeoPoint"
+    },
+    "observation_type": {
+      "$ref": "#/$defs/ObservationType"
+    },
+    "taxon": {
+      "maxLength": 120,
+      "minLength": 3,
+      "title": "Taxon",
+      "type": "string"
+    },
+    "min_frequency_hz": {
+      "description": "Frequency in hertz (Hz), SI derived unit.",
+      "minimum": 0.0,
+      "title": "Min Frequency Hz",
+      "type": "number"
+    },
+    "max_frequency_hz": {
+      "description": "Frequency in hertz (Hz), SI derived unit.",
+      "minimum": 0.0,
+      "title": "Max Frequency Hz",
+      "type": "number"
+    },
+    "duration_s": {
+      "description": "Duration in seconds (s), SI base unit.",
+      "exclusiveMinimum": 0.0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "sound_pressure_level_db": {
+      "description": "Sound pressure level in decibels re one micropascal (dB re 1 uPa).",
+      "maximum": 500.0,
+      "minimum": -300.0,
+      "title": "Sound Pressure Level Db",
+      "type": "number"
+    },
+    "validated": {
+      "default": false,
+      "title": "Validated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "observation_id",
+    "recorded_at",
+    "location",
+    "observation_type",
+    "taxon",
+    "min_frequency_hz",
+    "max_frequency_hz",
+    "duration_s",
+    "sound_pressure_level_db"
+  ],
+  "title": "AcousticObservation",
+  "type": "object"
+}

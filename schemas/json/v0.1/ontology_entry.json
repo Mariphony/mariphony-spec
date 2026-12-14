@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "BehavioralContext": {
+      "description": "Standardized biological behavioral context.",
+      "enum": [
+        "mating",
+        "foraging",
+        "echolocation",
+        "distress",
+        "territorial",
+        "incidental_hydrodynamic"
+      ],
+      "title": "BehavioralContext",
+      "type": "string"
+    },
+    "OntologyDomain": {
+      "description": "Source domain of an acoustic code.",
+      "enum": [
+        "biophony",
+        "geophony",
+        "anthrophony"
+      ],
+      "title": "OntologyDomain",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One hierarchical acoustic code.",
+  "properties": {
+    "code": {
+      "pattern": "^[A-Z]+(?:\\.[A-Z0-9_]+)*$",
+      "title": "Code",
+      "type": "string"
+    },
+    "label": {
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+    },
+    "parent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent"
+    },
+    "keywords": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "behavioral_contexts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/BehavioralContext"
+      },
+      "title": "Behavioral Contexts",
+      "type": "array"
+    },
+    "domain": {
+      "$ref": "#/$defs/OntologyDomain"
+    }
+  },
+  "required": [
+    "code",
+    "label",
+    "domain"
+  ],
+  "title": "OntologyEntry",
+  "type": "object"
+}

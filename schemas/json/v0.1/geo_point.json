@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "description": "Geographic position with water depth.\n\nParameters\n----------\nlatitude_deg\n    Latitude in decimal degrees, positive north.\nlongitude_deg\n    Longitude in decimal degrees, positive east.\ndepth_m\n    Water depth in metres, measured downward from the surface.",
+  "properties": {
+    "latitude_deg": {
+      "description": "Latitude in decimal degrees.",
+      "maximum": 90.0,
+      "minimum": -90.0,
+      "title": "Latitude Deg",
+      "type": "number"
+    },
+    "longitude_deg": {
+      "description": "Longitude in decimal degrees.",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Longitude Deg",
+      "type": "number"
+    },
+    "depth_m": {
+      "description": "Water depth in metres.",
+      "maximum": 11000.0,
+      "minimum": 0.0,
+      "title": "Depth M",
+      "type": "number"
+    }
+  },
+  "required": [
+    "latitude_deg",
+    "longitude_deg",
+    "depth_m"
+  ],
+  "title": "GeoPoint",
+  "type": "object"
+}

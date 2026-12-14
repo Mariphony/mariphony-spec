@@ -23,10 +23,13 @@ from pydantic import BaseModel, ValidationError
 
 from mariphony_spec.schemas.dataset import Dataset
 from mariphony_spec.schemas.observation import AcousticObservation
+from mariphony_spec.schemas.recording import AcousticAnnotation, RecordingAsset
 
 VALIDATORS: dict[str, type[BaseModel]] = {
     "dataset": Dataset,
     "observation": AcousticObservation,
+    "recording_asset": RecordingAsset,
+    "acoustic_annotation": AcousticAnnotation,
 }
 """Document schemas that the validator can check, by registered name."""
 
@@ -60,6 +63,17 @@ def schema_names() -> list[str]:
         Sorted schema names.
     """
     return sorted(VALIDATORS)
+
+
+def detect_schema(document: dict[str, Any]) -> str:
+    """Infer a registered schema from the document's distinctive fields."""
+    if "deployment" in document and "hardware" in document:
+        return "recording_asset"
+    if "start_time_s" in document or "sound_code" in document:
+        return "acoustic_annotation"
+    if "dataset_id" in document:
+        return "dataset"
+    return "observation"
 
 
 def json_schema_for(schema_name: str) -> dict[str, Any]:

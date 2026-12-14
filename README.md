@@ -89,6 +89,22 @@ mariphony list-taxa
 mariphony schema dataset
 ```
 
+Validate a recording or annotation, export the versioned schemas, or search
+the hierarchical acoustic sound-code registries:
+
+```bash
+mariphony-spec validate examples/coral_reef_vector_sensor.json
+mariphony-spec validate examples/deep_sea_beaked_whale.json
+mariphony-spec export-schemas --out schemas/json/v0.1
+mariphony-spec ontology search "beaked whale"
+```
+
+The biological (`BIO`), geological (`GEO`), and anthropogenic (`ANT`)
+registries live in `src/mariphony_spec/ontology/data/`. Annotation code
+fields must use an ID registered in those files; unknown or provisional
+biological sounds can use a structured mystery code, such as
+`BIO.MYSTERY.COASTAL.FISH_LIKE`.
+
 The same calls from Python:
 
 ```python
