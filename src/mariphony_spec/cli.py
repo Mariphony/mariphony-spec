@@ -52,8 +52,7 @@ def validate(
             "--schema",
             "-s",
             help=(
-                f"Schema to apply, one of: {', '.join(schema_names())}. "
-                "Defaults to auto-detection."
+                f"Schema to apply, one of: {', '.join(schema_names())}. Defaults to auto-detection."
             ),
         ),
     ] = None,
