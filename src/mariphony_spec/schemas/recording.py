@@ -98,9 +98,7 @@ class RecordingAsset(BaseModel):
 
         longitude = self.deployment.longitude_deg
         longitude_is_bounded = (
-            west <= longitude <= east
-            if west <= east
-            else longitude >= west or longitude <= east
+            west <= longitude <= east if west <= east else longitude >= west or longitude <= east
         )
         latitude = self.deployment.latitude_deg
         if not longitude_is_bounded or not south <= latitude <= north:

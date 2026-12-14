@@ -46,11 +46,14 @@ def version() -> None:
 @app.command()
 def validate(
     path: Annotated[Path, typer.Argument(help="YAML or JSON document to validate.")],
-    schema: Annotated[str | None, typer.Option(
-        "--schema",
-        "-s",
-        help=f"Schema to apply, one of: {', '.join(schema_names())}. Defaults to auto-detection.",
-    )] = None,
+    schema: Annotated[
+        str | None,
+        typer.Option(
+            "--schema",
+            "-s",
+            help=f"Schema to apply (one of: {', '.join(schema_names())}). Default: auto-detect.",
+        ),
+    ] = None,
 ) -> None:
     """Validate a YAML or JSON document against a Mariphony EOV schema."""
     try:
