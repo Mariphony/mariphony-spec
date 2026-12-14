@@ -51,7 +51,10 @@ def validate(
         typer.Option(
             "--schema",
             "-s",
-            help=f"Schema to apply, one of: {', '.join(schema_names())}. Defaults to auto-detection.",
+            help=(
+                f"Schema to apply, one of: {', '.join(schema_names())}. "
+                "Defaults to auto-detection."
+            ),
         ),
     ] = None,
 ) -> None:
