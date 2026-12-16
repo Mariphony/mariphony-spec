@@ -1,42 +1,29 @@
 # mariphony-spec
 
-**Universal Ocean Sound Essential Ocean Variable (EOV) schemas, multi-taxa acoustic ontology, and validation CLI for the Mariphony ecosystem.**
+<p>
+  <img src="https://img.shields.io/badge/release-v0.1.1-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.1.1" />
+  <img src="https://img.shields.io/badge/license-Apache--2.0-0F0F12?style=flat-square&labelColor=09090B&color=A1A1AA" alt="Apache-2.0" />
+  <img src="https://img.shields.io/badge/coverage-100%25%20(179%20tests)-0F0F12?style=flat-square&labelColor=09090B&color=10B981" alt="179 tests" />
+  <img src="https://img.shields.io/badge/standard-Ocean%20Sound%20EOV-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="Ocean Sound EOV" />
+</p>
 
-Marine bioacoustics data has historically been fragmented across incompatible lab formats, pressure-only hydrophone logs that omit particle motion, and uncalibrated recordings lacking deployment or tank geometry metadata. `mariphony-spec` establishes a strict, SI-unit Pydantic v2 data contract shared across all 8 Mariphony repositories—covering pressure hydrophones, 3-axis vector sensors, seabed geophones, laboratory tank calibration, multi-modal synchronization (eDNA, video, AIS), and the `BIO / GEO / ANT` acoustic ontology (including `BIO.MYSTERY.*` unverified biological signals).
-
----
-
-## Architecture & Ecosystem Dataflow
+**Universal Ocean Sound Essential Ocean Variable (EOV) schemas, multi-taxa `BIO / GEO / ANT` acoustic ontology, and validation CLI for the Mariphony ecosystem.**
 
 ![Mariphony-Spec Universal Ocean Sound EOV Schema & Ecosystem Dataflow](docs/assets/eov_schema_architecture.png)
 
-```mermaid
-flowchart LR
-    SPEC["mariphony-spec<br/>EOV Schemas · Ontology · CLI"]
-    HW["mariphony-hw<br/>CAD · AFE · C11 · HIL Cal"]
-    PHY["mariphony-physics<br/>Mackenzie · F–G · Particle Motion"]
-    VLT["mariphony-vault<br/>Zarr/STAC · Defense Scrubber"]
-    AI["mariphony-ai<br/>SSL · 3-Stem · ONNX · Density"]
-    TWN["mariphony-twin<br/>Dark Fleet · PCoD · Food Web"]
-    PLC["mariphony-policy<br/>Rulebook 2026.1 · Routing · EIA"]
-    STD["mariphony-studio<br/>Unified 5-Workspace Cockpit"]
-
-    SPEC --> HW & PHY & VLT & AI & TWN & PLC & STD
-```
+Marine bioacoustics data has historically been fragmented across incompatible lab formats, pressure-only hydrophone logs that omit particle motion, and uncalibrated recordings lacking deployment or tank geometry metadata. `mariphony-spec` defines the strict, SI-unit Pydantic v2 data contract shared across all 8 Mariphony repositories.
 
 ---
 
-## Core Modules & CLI
+## Core Schemas & CLI
 
 | Component | Purpose |
 | :--- | :--- |
-| `mariphony_spec.schemas.sensors` | `SensorHardwareMetadata`, `CalibrationCurve` (hydrophone sensitivity, 3-axis vector sensor & geophone channels) |
-| `mariphony_spec.schemas.deployment` | `DeploymentMetadata`, `LabTankMetadata` (small-tank standing-wave geometry), `MultiModalSync` (eDNA / optical / AIS) |
+| `mariphony_spec.schemas.sensors` | `SensorHardwareMetadata`, `CalibrationCurve` (hydrophone, 3-axis vector sensor & geophone channels) |
+| `mariphony_spec.schemas.deployment` | `DeploymentMetadata`, `LabTankMetadata` (small-tank standing-wave geometry), `MultiModalSync` (eDNA / video / AIS) |
 | `mariphony_spec.schemas.recording` | `RecordingAsset` (calibrated SI-unit audio/Zarr metadata, `DEFENSE_SANITIZED` provenance flags) |
-| `mariphony_spec.ontology` | Hierarchical `BIO` / `GEO` / `ANT` taxonomy loader, `BIO.MYSTERY.*` registry, and acoustic annotation validation |
+| `mariphony_spec.ontology` | Hierarchical `BIO` / `GEO` / `ANT` taxonomy loader, `BIO.MYSTERY.*` registry, and annotation validator |
 | `mariphony-spec` CLI | Validate JSON/JSONL manifests, inspect ontology codes, and export JSON Schema definitions |
-
----
 
 ## Quickstart
 
@@ -46,12 +33,21 @@ uv run mariphony-spec --help
 uv run pytest
 ```
 
+<details>
+<summary><strong>Python SDK &amp; CLI Validation Example</strong></summary>
+
 ```python
 from mariphony_spec.ontology import get_ontology
 
 ontology = get_ontology()
 assert ontology.is_valid("BIO.MYSTERY.UNCLASSIFIED")
 ```
+
+```bash
+uv run mariphony-spec ontology list --prefix BIO.CET
+```
+
+</details>
 
 ---
 
@@ -67,19 +63,4 @@ assert ontology.is_valid("BIO.MYSTERY.UNCLASSIFIED")
 
 ---
 
-## Mariphony Ecosystem
-
-| Repository | Role | Service Port |
-| :--- | :--- | :--- |
-| [**mariphony-spec**](https://github.com/Mariphony/mariphony-spec) | Universal Ocean Sound EOV schemas, ontology, CLI | Library / CLI |
-| [**mariphony-physics**](https://github.com/Mariphony/mariphony-physics) | Seawater absorption, particle motion, lab tank calibrator | `:8000` |
-| [**mariphony-vault**](https://github.com/Mariphony/mariphony-vault) | Zarr/STAC archive, defense acoustic scrubber, mystery atlas | `:8001` |
-| [**mariphony-ai**](https://github.com/Mariphony/mariphony-ai) | Physics-informed SSL model, 3-stem separator, density, ONNX | `:8002` |
-| [**mariphony-twin**](https://github.com/Mariphony/mariphony-twin) | Non-AIS dark fleet, emerging noise, PCoD, food-web cascades | `:8003` |
-| [**mariphony-policy**](https://github.com/Mariphony/mariphony-policy) | Multi-taxa rulebook, whale-safe routing, EIA reports, reef restoration | `:8004` |
-| [**mariphony-hw**](https://github.com/Mariphony/mariphony-hw) | Parametric CAD, JFET AFE electronics, C11 firmware, HIL tools | Hardware / C11 |
-| [**mariphony-studio**](https://github.com/Mariphony/mariphony-studio) | Unified 5-workspace scientific cockpit & Docker orchestrator | `:5173` |
-
-## License
-
-Licensed under the [Apache License 2.0](LICENSE).
+**Mariphony Ecosystem:** [**`mariphony-spec`**](https://github.com/Mariphony/mariphony-spec) · [`mariphony-physics`](https://github.com/Mariphony/mariphony-physics) · [`mariphony-vault`](https://github.com/Mariphony/mariphony-vault) · [`mariphony-ai`](https://github.com/Mariphony/mariphony-ai) · [`mariphony-twin`](https://github.com/Mariphony/mariphony-twin) · [`mariphony-policy`](https://github.com/Mariphony/mariphony-policy) · [`mariphony-hw`](https://github.com/Mariphony/mariphony-hw) · [`mariphony-studio`](https://github.com/Mariphony/mariphony-studio) · [Apache-2.0](LICENSE)
