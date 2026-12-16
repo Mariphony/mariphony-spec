@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "<repo-name>: <short-title>"
+message: "If you use this Mariphony software in your research, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Saravanan
+    given-names: Anbu
+    alias: Alphalite07
+repository-code: "https://github.com/Mariphony/<repo-name>"
+url: "https://github.com/Mariphony/<repo-name>"
+license: Apache-2.0
+version: "0.2.0"
+keywords:
+  - marine-bioacoustics
+  - underwater-acoustics
+  - ocean-sound-eov
+  - mariphony

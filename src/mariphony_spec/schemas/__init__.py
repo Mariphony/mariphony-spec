@@ -14,6 +14,12 @@ from mariphony_spec.schemas.deployment import (
     TankWallMaterial,
 )
 from mariphony_spec.schemas.export import export_json_schemas
+from mariphony_spec.schemas.hmd import (
+    HMD_DEFAULT_CROSSOVER_HZ,
+    HMDBand,
+    HybridMillidecadeSpectrum,
+    generate_hmd_bands,
+)
 from mariphony_spec.schemas.observation import (
     AcousticObservation,
     GeoPoint,
@@ -33,6 +39,7 @@ from mariphony_spec.schemas.sensors import (
 from mariphony_spec.units import Decibels, Hertz, Meters, Seconds
 
 __all__ = [
+    "HMD_DEFAULT_CROSSOVER_HZ",
     "AcousticAnnotation",
     "AcousticObservation",
     "AnnotatorType",
@@ -41,7 +48,9 @@ __all__ = [
     "Decibels",
     "DeploymentMetadata",
     "GeoPoint",
+    "HMDBand",
     "Hertz",
+    "HybridMillidecadeSpectrum",
     "LabTankMetadata",
     "Meters",
     "MultiModalSync",
@@ -55,4 +64,5 @@ __all__ = [
     "SensorHardwareMetadata",
     "TankWallMaterial",
     "export_json_schemas",
+    "generate_hmd_bands",
 ]

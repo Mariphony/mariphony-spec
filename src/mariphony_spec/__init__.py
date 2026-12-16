@@ -33,6 +33,7 @@ from mariphony_spec.ontology import (
     Taxon,
 )
 from mariphony_spec.schemas import (
+    HMD_DEFAULT_CROSSOVER_HZ,
     AcousticAnnotation,
     AcousticObservation,
     AnnotatorType,
@@ -40,6 +41,8 @@ from mariphony_spec.schemas import (
     Dataset,
     DeploymentMetadata,
     GeoPoint,
+    HMDBand,
+    HybridMillidecadeSpectrum,
     LabTankMetadata,
     MultiModalSync,
     ObservationType,
@@ -51,6 +54,18 @@ from mariphony_spec.schemas import (
     SensorHardwareMetadata,
     TankWallMaterial,
     export_json_schemas,
+    generate_hmd_bands,
+)
+from mariphony_spec.standards import (
+    ISO18405_REGISTRY,
+    ISO18405Measurement,
+    ISO18405Quantity,
+    ISO18405ReferenceSpec,
+    convert_reference_db,
+    get_iso18405_spec,
+    iso18405_db_to_linear,
+    linear_to_iso18405_db,
+    validate_iso18405_unit,
 )
 from mariphony_spec.validation import (
     DocumentValidationError,
@@ -65,6 +80,8 @@ __version__ = "0.1.0"
 
 __all__ = [
     "DEFAULT_ONTOLOGY",
+    "HMD_DEFAULT_CROSSOVER_HZ",
+    "ISO18405_REGISTRY",
     "AcousticAnnotation",
     "AcousticGuild",
     "AcousticObservation",
@@ -75,6 +92,11 @@ __all__ = [
     "DeploymentMetadata",
     "DocumentValidationError",
     "GeoPoint",
+    "HMDBand",
+    "HybridMillidecadeSpectrum",
+    "ISO18405Measurement",
+    "ISO18405Quantity",
+    "ISO18405ReferenceSpec",
     "LabTankMetadata",
     "MultiModalSync",
     "ObservationType",
@@ -87,10 +109,16 @@ __all__ = [
     "TankWallMaterial",
     "Taxon",
     "__version__",
+    "convert_reference_db",
     "export_json_schemas",
+    "generate_hmd_bands",
+    "get_iso18405_spec",
+    "iso18405_db_to_linear",
     "json_schema_for",
+    "linear_to_iso18405_db",
     "load_document",
     "schema_names",
     "validate_document",
     "validate_file",
+    "validate_iso18405_unit",
 ]

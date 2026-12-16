@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "mariphony-spec: Universal Ocean Sound EOV Schemas, ISO 18405 Metrology, and HMD Spectra SDK"
+message: "If you use mariphony-spec in your research or data pipeline, please cite it using this metadata."
+type: software
+authors:
+  - family-names: Saravanan
+    given-names: Anbu
+    alias: Alphalite07
+repository-code: "https://github.com/Mariphony/mariphony-spec"
+url: "https://github.com/Mariphony/mariphony-spec"
+license: Apache-2.0
+version: "0.2.0-dev"
+keywords:
+  - marine-bioacoustics
+  - ocean-sound-eov
+  - iso-18405
+  - hybrid-millidecade-spectra
+  - underwater-acoustics
+  - pydantic
+references:
+  - type: standard
+    title: "ISO 18405:2017 Underwater acoustics — Terminology"
+    authors:
+      - name: "International Organization for Standardization"
+    year: 2017
+  - type: report
+    title: "Ocean Sound Essential Ocean Variable Implementation Plan"
+    authors:
+      - family-names: Tyack
+        given-names: Peter
+    year: 2023
+    doi: "10.5281/zenodo.10067187"
