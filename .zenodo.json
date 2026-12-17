@@ -1,0 +1,32 @@
+{
+  "title": "mariphony-spec: Ocean Sound EOV Schemas, ISO 18405 Metrology & Multi-Taxa Ontology",
+  "description": "Universal Ocean Sound Essential Ocean Variable (EOV) Pydantic v2 schemas, ISO 18405:2017 standardized acoustic quantities, Hybrid Millidecade Spectra (HMD) validator, and multi-taxa BIO/GEO/ANT ontology.",
+  "upload_type": "software",
+  "version": "0.2.0",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Saravanan, Anbu",
+      "affiliation": "Mariphony (GitHub: @Alphalite07)"
+    }
+  ],
+  "keywords": [
+    "bioacoustics",
+    "oceanography",
+    "iso-18405",
+    "essential-ocean-variable",
+    "hybrid-millidecade-spectra"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mariphony/mariphony-spec",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mariphony.github.io",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
