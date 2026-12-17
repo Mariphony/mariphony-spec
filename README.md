@@ -1,7 +1,7 @@
 # mariphony-spec
 
 <p>
-  <img src="https://img.shields.io/badge/release-v0.2.0--dev-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.2.0-dev" />
+  <img src="https://img.shields.io/badge/release-v0.2.0--dev-0F0F12?style=flat-square&labelColor=09090B&color=38BDF8" alt="v0.2.0-dev" /> [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25317141.svg)](https://doi.org/10.5281/zenodo.25317141)
   <img src="https://img.shields.io/badge/license-Apache--2.0-0F0F12?style=flat-square&labelColor=09090B&color=A1A1AA" alt="Apache-2.0" />
   <img src="https://img.shields.io/badge/coverage-100%25%20branch-0F0F12?style=flat-square&labelColor=09090B&color=10B981" alt="100% coverage" />
   <img src="https://img.shields.io/badge/standards-ISO%2018405%20%C2%B7%20HMD%20%C2%B7%20EOV-0F0F12?style=flat-square&labelColor=09090B&color=F59E0B" alt="ISO 18405 HMD EOV" />
